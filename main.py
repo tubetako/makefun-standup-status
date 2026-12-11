@@ -1,0 +1,18 @@
+import os
+from pathlib import Path
+
+ENTRY = "Shipped the fix and deleted the workaround—turns out it was load-bearing. Today: rebuilding it. Blocker: my commit message just says 'oops'."
+
+
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    try:
+        output_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        output_dir = Path("./output")
+        output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
